@@ -8,35 +8,165 @@
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { overflow-y: auto; }
-    body { margin: 0; background: #111513; color: #f3f4f6; display: flex; flex-direction: column; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    body {
+      margin: 0;
+      background: #111513;
+      color: #f3f4f6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
 
-    .header { background: linear-gradient(180deg, #137a63 0%, #0f6452 100%); color: white; padding: 14px 14px 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+    /* Header seperti referensi */
+    .header {
+      background: linear-gradient(180deg, #137a63 0%, #0f6452 100%);
+      color: #fff;
+      padding: 14px 14px 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
     .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .shop-title { font-size: 22px; font-weight: 800; line-height: 1.15; }
+    .shop-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
     .header-sub { font-size: 12px; opacity: 0.9; margin-top: 3px; }
     .total-wrap { text-align: right; }
     .total-label { font-size: 10px; letter-spacing: 1.2px; opacity: 0.85; font-weight: 700; }
-    .total-display { font-size: 28px; font-weight: 800; line-height: 1.1; }
-    .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .header-btn { appearance: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(8,52,43,0.42); color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .total-display { font-size: 28px; font-weight: 800; line-height: 1.1; margin-top: 1px; }
 
-    .cart { padding: 10px 12px 14px; background: #111513; min-height: 120px; border-bottom: 1px solid #242c28; }
-    .cart-empty { text-align: center; color: #8b9690; padding: 26px 12px; font-size: 14px; }
-    .cart-item { background: #171d1a; border: 1px solid #2a3530; border-radius: 14px; padding: 12px; margin-bottom: 8px; }
-    .cart-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-    .cart-name { font-size: 16px; font-weight: 700; color: #f9fafb; overflow-wrap: anywhere; }
+    .header-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .header-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(8, 52, 43, 0.42);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .header-btn:active { transform: scale(0.98); background: rgba(8, 52, 43, 0.65); }
+
+    /* Daftar barang memanjang sesuai isi (tidak dikunci scroll sendiri) */
+    .cart {
+      padding: 10px 12px 14px;
+      background: #111513;
+      min-height: 130px;
+      border-bottom: 1px solid #242c28;
+    }
+    .cart-empty {
+      text-align: center;
+      color: #8b9690;
+      padding: 28px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cart-item {
+      background: #171d1a;
+      border: 1px solid #2a3530;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .cart-item:last-child { margin-bottom: 0; }
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cart-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f9fafb;
+      overflow-wrap: anywhere;
+    }
     .cart-price { font-size: 13px; color: #9ca3af; margin-top: 2px; }
-    .cart-item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn-del {
+      touch-action: manipulation;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #f87171;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .btn-qty { touch-action: manipulation; cursor: pointer; width: 38px; height: 36px; border: 1px solid #33413b; background: #1f2723; border-radius: 10px; font-weight: bold; font-size: 18px; color: #5eead4; }
-    .cart-qty-num { min-width: 44px; height: 36px; line-height: 34px; text-align: center; font-weight: bold; font-size: 15px; color: #5eead4; background: rgba(20,184,166,0.12); border: 1px solid rgba(45,212,191,0.45); border-radius: 10px; cursor: pointer; }
+    .btn-qty {
+      touch-action: manipulation;
+      cursor: pointer;
+      width: 38px;
+      height: 36px;
+      border: 1px solid #33413b;
+      background: #1f2723;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #e5e7eb;
+    }
+    .cart-qty-num {
+      min-width: 44px;
+      height: 36px;
+      line-height: 34px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 10px;
+      cursor: pointer;
+    }
     .cart-subtotal { font-size: 18px; font-weight: 800; color: #f9fafb; }
-    .btn-del { touch-action: manipulation; cursor: pointer; width: 32px; height: 32px; flex-shrink: 0; background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(248,113,113,0.35); border-radius: 10px; font-size: 14px; font-weight: 700; }
 
-    .input-panel { background: #141917; padding: 12px 12px 18px; border-top: 1px solid #26302b; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: #9ca3af; margin-bottom: 5px; }
+    /* Panel input & keypad ikut mengalir dalam scroll halaman */
+    .input-panel {
+      background: #141917;
+      padding: 12px 12px 18px;
+      border-top: 1px solid #26302b;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9ca3af;
+      margin-bottom: 5px;
+    }
     .autocomplete-wrap { position: relative; margin-bottom: 8px; }
-    .item-name-input { width: 100%; padding: 10px 12px; border: 1px solid #34403a; border-radius: 12px; font-size: 15px; outline: none; background: #1c2320; color: #f9fafb; }
+    .item-name-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #34403a;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #1c2320;
+      color: #f9fafb;
+    }
+    .item-name-input::placeholder { color: #6b7280; }
+    .item-name-input:focus { border-color: #2dd4bf; }
     .autocomplete-list {
       display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 4px);
       background: #1d2521; border: 1px solid #374151; border-radius: 12px;
@@ -45,50 +175,144 @@
     .autocomplete-list.open { display: block; }
     .autocomplete-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #2a332e; font-size: 14px; cursor: pointer; }
     .autocomplete-item:last-child { border-bottom: none; }
-    .ac-name { font-weight: 600; color: #f9fafb; }
-    .ac-price { font-size: 12px; color: #5eead4; font-weight: 600; }
+    .autocomplete-item:hover { background: #24302a; }
+    .ac-name { font-weight: 700; color: #f9fafb; }
+    .ac-price { font-size: 12px; color: #5eead4; font-weight: 700; }
     .ac-del { background: none; border: none; color: #9ca3af; font-size: 14px; padding: 2px 6px; cursor: pointer; }
 
-    .preview-bar { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #10382d 0%, #152b24 100%); border: 1px solid #1f5c4a; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; gap: 10px; }
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #10382d 0%, #152b24 100%);
+      border: 1px solid #1f5c4a;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
     .qty-side { display: flex; align-items: center; gap: 8px; }
     .qty-label { font-size: 13px; font-weight: 700; color: #a7f3d0; }
-    .qty-input-wrap { display: flex; align-items: center; background: #0b241d; border: 1px solid #2dd4bf; color: #ecfdf5; padding: 4px 10px; border-radius: 9px; }
-    .qty-input { width: 56px; border: none; background: transparent; color: #fff; font-weight: bold; font-size: 15px; text-align: center; outline: none; }
+    .qty-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #0b241d;
+      border: 1px solid #2dd4bf;
+      color: #ecfdf5;
+      padding: 4px 10px;
+      border-radius: 9px;
+    }
+    .qty-input {
+      width: 56px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+      outline: none;
+    }
     .preview-right { text-align: right; }
-    .preview-caption { font-size: 10px; color: #6ee7b7; font-weight: 700; }
+    .preview-caption { font-size: 10px; color: #6ee7b7; font-weight: 700; letter-spacing: 0.4px; }
     .preview-val { font-size: 16px; font-weight: 800; color: #fff; }
 
     .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .key { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; cursor: pointer; background: #1f2623; border: 1px solid #303b36; border-radius: 12px; padding: 12px 0; font-size: 20px; font-weight: 700; color: #f9fafb; }
+    .key {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      cursor: pointer;
+      background: #1f2623;
+      border: 1px solid #303b36;
+      border-radius: 12px;
+      padding: 12px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f9fafb;
+    }
     .key:active { background: #2d3833; }
     .key-op { background: #123b33; color: #5eead4; border-color: #1f6356; font-size: 15px; }
     .key-clear { background: #331b1b; color: #fca5a5; border-color: #6b2b2b; }
-    .key-add { background: #137a63; color: white; border-color: #2dd4bf; grid-row: span 2; font-size: 14px; font-weight: 800; }
-    .key-pay { background: #2563eb; color: white; border-color: #60a5fa; grid-column: span 2; font-size: 14px; font-weight: 800; padding: 12px; }
+    .key-add {
+      background: #137a63;
+      color: #fff;
+      border-color: #2dd4bf;
+      grid-row: span 2;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .key-pay {
+      background: #2563eb;
+      color: #fff;
+      border-color: #60a5fa;
+      grid-column: span 2;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px;
+    }
 
+    /* Modal gelap */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); align-items: flex-end; justify-content: center; z-index: 50; }
     .modal.open { display: flex; }
-    .modal-content { background: #171d1a; color: #f3f4f6; border: 1px solid #2c3631; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px; max-height: 90dvh; overflow-y: auto; }
-    .modal-title { font-size: 17px; font-weight: bold; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .pay-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; color: #cbd5e1; }
-    .pay-input { width: 100%; font-size: 20px; padding: 10px 12px; border: 2px solid #14b8a6; background: #101513; color: #fff; border-radius: 12px; text-align: right; margin-bottom: 8px; font-weight: bold; }
+    .modal-content {
+      background: #171d1a;
+      color: #f3f4f6;
+      border: 1px solid #2c3631;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px 18px 0 0;
+      padding: 18px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .pay-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #cbd5e1; }
+    .pay-input {
+      width: 100%;
+      font-size: 20px;
+      padding: 10px 12px;
+      border: 2px solid #14b8a6;
+      background: #101513;
+      color: #fff;
+      border-radius: 12px;
+      text-align: right;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
     .pay-input-sm { font-size: 16px; padding: 8px 10px; border: 1px solid #374151; }
     .quick-cash { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .quick-btn { padding: 8px 4px; background: #222a26; color: #e5e7eb; border: 1px solid #374151; border-radius: 9px; font-weight: bold; font-size: 12px; cursor: pointer; }
-    .change-box { background: #0f2e24; border: 1px solid #1f7a5c; padding: 10px; border-radius: 12px; text-align: center; margin-bottom: 12px; }
-    .change-val { font-size: 26px; font-weight: bold; color: #4ade80; }
+    .quick-btn {
+      padding: 8px 4px;
+      background: #222a26;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .change-box {
+      background: #0f2e24;
+      border: 1px solid #1f7a5c;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .change-val { font-size: 26px; font-weight: 800; color: #4ade80; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .btn-finish { width: 100%; padding: 13px; background: #137a63; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .btn-sec { width: 100%; padding: 10px; background: #1e3a5f; color: #bae6fd; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .btn-finish { width: 100%; padding: 13px; background: #137a63; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-sec { width: 100%; padding: 10px; background: #1e3a5f; color: #bae6fd; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .btn-wa { background: #14532d; color: #bbf7d0; }
 
     .summary-card { background: #137a63; color: white; padding: 12px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .history-item { border: 1px solid #2a3530; background: #121715; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 13px; }
-    .history-top { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 4px; color: #f9fafb; }
+    .history-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; color: #f9fafb; }
     .history-detail { color: #9ca3af; font-size: 12px; line-height: 1.4; }
 
     .settings-group { margin-bottom: 12px; }
-    .settings-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #cbd5e1; }
+    .settings-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #cbd5e1; }
     .settings-input { width: 100%; padding: 9px 11px; border: 1px solid #374151; background: #101513; color: #fff; border-radius: 10px; font-size: 14px; }
 
     #receipt-print { display: none; }
@@ -105,6 +329,7 @@
 </head>
 <body>
   <div id="toast" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#064e3b;color:#ecfdf5;border:1px solid #34d399;padding:8px 14px;border-radius:999px;font-size:13px;z-index:999;box-shadow:0 6px 18px rgba(0,0,0,.45);"></div>
+
   <div class="header">
     <div class="header-top">
       <div>
@@ -159,7 +384,7 @@
       <button type="button" class="key" data-key="1">1</button>
       <button type="button" class="key" data-key="2">2</button>
       <button type="button" class="key" data-key="3">3</button>
-      <button type="button" class="key key-add" data-action="add">+ <br>TAMBAH</button>
+      <button type="button" class="key key-add" data-action="add">+<br>TAMBAH</button>
 
       <button type="button" class="key" data-key="0">0</button>
       <button type="button" class="key" data-key="000">000</button>
@@ -175,7 +400,7 @@
       <div class="modal-title"><span>Pembayaran</span><span onclick="closePayModal()" style="cursor:pointer;color:#9ca3af;">✕</span></div>
       <div class="pay-row"><span>Subtotal</span><span id="pay-subtotal">Rp 0</span></div>
       <div class="pay-row" style="align-items:center;"><span>Diskon (Rp)</span><input type="number" id="discount-input" class="pay-input pay-input-sm" style="width:140px;margin-bottom:0;" placeholder="0" oninput="calcChange()"></div>
-      <div class="pay-row" style="font-weight:bold;font-size:16px;color:#fff;margin:8px 0;"><span>Total Akhir</span><span id="pay-final-total">Rp 0</span></div>
+      <div class="pay-row" style="font-weight:800;font-size:16px;color:#fff;margin:8px 0;"><span>Total Akhir</span><span id="pay-final-total">Rp 0</span></div>
       <div style="font-size:13px;color:#9ca3af;margin-bottom:4px;">Uang Diterima (Rp):</div>
       <input type="number" id="cash-input" class="pay-input" placeholder="0" oninput="calcChange()">
       <div class="quick-cash">
@@ -197,8 +422,8 @@
     <div class="modal-content">
       <div class="modal-title"><span>Riwayat & Omzet</span><span onclick="closeHistoryModal()" style="cursor:pointer;color:#9ca3af;">✕</span></div>
       <div class="summary-card">
-        <div><div style="font-size:12px;opacity:0.85;">Total Omzet Hari Ini</div><div style="font-size:20px;font-weight:bold;" id="today-omzet">Rp 0</div></div>
-        <div style="text-align:right;"><div style="font-size:12px;opacity:0.85;">Transaksi</div><div style="font-size:20px;font-weight:bold;" id="today-count">0</div></div>
+        <div><div style="font-size:12px;opacity:0.85;">Total Omzet Hari Ini</div><div style="font-size:20px;font-weight:800;" id="today-omzet">Rp 0</div></div>
+        <div style="text-align:right;"><div style="font-size:12px;opacity:0.85;">Transaksi</div><div style="font-size:20px;font-weight:800;" id="today-count">0</div></div>
       </div>
       <div id="history-list"></div>
       <button type="button" class="btn-sec" style="background:#451a1a;color:#fca5a5;margin-top:8px;" onclick="clearHistory()">Hapus Semua Riwayat</button>
@@ -243,7 +468,7 @@
     const formatRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
     const escapeHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-    function safeSave(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.warn("localStorage diblokir, data hanya disimpan sementara:", e); } }
+    function safeSave(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.warn("localStorage diblokir:", e); } }
     function saveCart() { safeSave(CART_KEY, cart); }
     function saveCatalog() { safeSave(CATALOG_KEY, catalog); }
 
@@ -310,19 +535,46 @@
       if (wrap && !wrap.contains(e.target)) document.getElementById("autocomplete-list").classList.remove("open");
     });
 
-    function onQtyInput(v) { const p = parseFloat(String(v).replace(",", ".")); if (!isNaN(p) && p > 0) { currentQty = roundQty(p); updatePreview(); } }
-    function normalizeQtyInput() { currentQty = (!currentQty || currentQty <= 0) ? 1 : roundQty(currentQty); document.getElementById("qty-input").value = currentQty; updatePreview(); }
-    function updatePreview() {
-      const unit = parseInt(currentInput || "0", 10);
-      document.getElementById("input-display").innerText = `${formatRp(unit)} = ${formatRp(Math.round(unit * (currentQty || 1)))}`;
-      if (document.activeElement !== document.getElementById("qty-input")) document.getElementById("qty-input").value = currentQty;
+    function onQtyInput(v) {
+      if (String(v).trim() === "") return;
+      const p = parseFloat(String(v).replace(",", "."));
+      if (!isNaN(p) && p > 0) { currentQty = roundQty(p); updatePreview(); }
     }
-    function addNum(n) { if (currentInput === "0") currentInput = ""; if (currentInput.length < 10) { currentInput += n; updatePreview(); } }
+    function normalizeQtyInput() {
+      currentQty = (!currentQty || currentQty <= 0) ? 1 : roundQty(currentQty);
+      document.getElementById("qty-input").value = currentQty;
+      updatePreview();
+    }
+    function updatePreview() {
+      const unitPrice = parseInt(currentInput || "0", 10);
+      const lineTotal = Math.round(unitPrice * (currentQty || 1));
+      document.getElementById("input-display").innerText = `${formatRp(unitPrice)} = ${formatRp(lineTotal)}`;
+      if (document.activeElement !== document.getElementById("qty-input")) {
+        document.getElementById("qty-input").value = currentQty;
+      }
+    }
+    function addNum(n) {
+      if (currentInput === "0") currentInput = "";
+      if (currentInput.length < 10) { currentInput += n; updatePreview(); }
+    }
     function backspace() { currentInput = currentInput.slice(0, -1); updatePreview(); }
-    function clearInput() { currentInput = ""; currentQty = 1; document.getElementById("item-name").value = ""; document.getElementById("autocomplete-list").classList.remove("open"); updatePreview(); }
+    function clearInput() {
+      currentInput = ""; currentQty = 1;
+      document.getElementById("item-name").value = "";
+      document.getElementById("autocomplete-list").classList.remove("open");
+      updatePreview();
+    }
     function changeQty(d) { currentQty = Math.max(0.01, roundQty(currentQty + d)); updatePreview(); }
 
-    function showToast(msg){ var el=document.getElementById("toast"); if(!el) return; el.textContent=msg; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(function(){ el.style.display="none"; },1800); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 1800);
+    }
+
     function addItem() {
       normalizeQtyInput();
       const price = parseInt(currentInput || "0", 10);
@@ -353,7 +605,9 @@
     }
 
     function removeItem(idx) { cart.splice(idx, 1); saveCart(); renderCart(); }
-    function getSubtotal() { return Math.round(cart.reduce((s, i) => s + (Number.isFinite(Number(i.subtotal)) ? Number(i.subtotal) : Math.round((Number(i.qty)||0)*(Number(i.price)||0))), 0)); }
+    function getSubtotal() {
+      return Math.round(cart.reduce((s, i) => s + (Number.isFinite(Number(i.subtotal)) ? Number(i.subtotal) : Math.round((Number(i.qty)||0)*(Number(i.price)||0))), 0));
+    }
     function getDiscount() { return Math.max(0, parseInt(document.getElementById("discount-input")?.value || "0", 10)); }
     function getFinalTotal() { return Math.max(0, getSubtotal() - getDiscount()); }
 
@@ -372,7 +626,10 @@
         return `
           <div class="cart-item">
             <div class="cart-item-top">
-              <div><div class="cart-name">${escapeHtml(item.name || "Barang")}</div><div class="cart-price">${formatRp(price)} / item</div></div>
+              <div>
+                <div class="cart-name">${escapeHtml(item.name || "Barang")}</div>
+                <div class="cart-price">${formatRp(price)} / item</div>
+              </div>
               <button type="button" class="btn-del" onclick="removeItem(${idx})">✕</button>
             </div>
             <div class="cart-item-bottom">
@@ -391,24 +648,29 @@
     function resetAll() { if (cart.length && !confirm("Hapus semua belanjaan saat ini?")) return; cart = []; saveCart(); clearInput(); renderCart(); }
     function openPayModal() {
       if (!getSubtotal()) return alert("Belum ada barang di daftar belanja.");
-      document.getElementById("discount-input").value = ""; document.getElementById("cash-input").value = "";
+      document.getElementById("discount-input").value = "";
+      document.getElementById("cash-input").value = "";
       document.getElementById("pay-subtotal").innerText = formatRp(getSubtotal());
       document.getElementById("pay-final-total").innerText = formatRp(getSubtotal());
       document.getElementById("change-display").innerText = "Rp 0";
+      document.getElementById("change-display").style.color = "#4ade80";
       document.getElementById("pay-modal").classList.add("open");
     }
     function closePayModal() { document.getElementById("pay-modal").classList.remove("open"); }
     function setCash(a) { document.getElementById("cash-input").value = a === "pas" ? getFinalTotal() : a; calcChange(); }
     function calcChange() {
-      const fin = getFinalTotal(); document.getElementById("pay-final-total").innerText = formatRp(fin);
-      const cash = parseInt(document.getElementById("cash-input").value || "0", 10), diff = cash - fin;
+      const fin = getFinalTotal();
+      document.getElementById("pay-final-total").innerText = formatRp(fin);
+      const cash = parseInt(document.getElementById("cash-input").value || "0", 10);
+      const diff = cash - fin;
       const el = document.getElementById("change-display");
       el.innerText = !cash ? "Rp 0" : diff < 0 ? "Kurang " + formatRp(Math.abs(diff)) : formatRp(diff);
       el.style.color = diff < 0 ? "#f87171" : "#4ade80";
     }
     const padLine = (l, r, w = 32) => l + " ".repeat(Math.max(1, w - l.length - r.length)) + r;
     function generateReceiptText() {
-      const now = new Date(), tgl = now.toLocaleDateString("id-ID") + " " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const now = new Date();
+      const tgl = now.toLocaleDateString("id-ID") + " " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
       const sub = getSubtotal(), disc = getDiscount(), fin = getFinalTotal(), cash = parseInt(document.getElementById("cash-input").value || "0", 10);
       let t = `${(shopInfo.name || "Kasir Sederhana").toUpperCase()}\n`;
       if (shopInfo.address) t += `${shopInfo.address}\n`;
@@ -427,9 +689,22 @@
       const fin = getFinalTotal(), cash = parseInt(document.getElementById("cash-input").value || "0", 10);
       if (cash < fin && !confirm("Uang diterima kurang dari total akhir. Tetap simpan transaksi?")) return;
       const now = new Date();
-      history.unshift({ id: Date.now(), date: now.toISOString().slice(0,10), time: now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}), items: [...cart], subtotal: getSubtotal(), discount: getDiscount(), total: fin, cash, change: Math.max(0, cash - fin) });
+      history.unshift({
+        id: Date.now(),
+        date: now.toISOString().slice(0,10),
+        time: now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),
+        items: cart.map(i => ({ ...i })),
+        subtotal: getSubtotal(),
+        discount: getDiscount(),
+        total: fin,
+        cash,
+        change: Math.max(0, cash - fin)
+      });
       safeSave(HISTORY_KEY, history);
+      document.getElementById("discount-input").value = "";
+      document.getElementById("cash-input").value = "";
       cart = []; saveCart(); clearInput(); renderCart(); closePayModal();
+      showToast("Transaksi tersimpan");
     }
     function openHistoryModal() {
       const today = new Date().toISOString().slice(0,10), todayTx = history.filter(t => t.date === today);
@@ -455,36 +730,36 @@
     window.onQtyInput = onQtyInput; window.normalizeQtyInput = normalizeQtyInput;
 
     window.addEventListener("error", function(e){
-      var b = document.getElementById("js-error-banner");
-      if(!b){ b=document.createElement("div"); b.id="js-error-banner"; b.style.cssText="background:#fee2e2;color:#991b1b;padding:10px;font-size:13px;text-align:center;"; document.body.prepend(b); }
-      b.textContent = "ERROR JS: " + e.message + " - screenshot ini kirim ke saya";
+      let b = document.getElementById("js-error-banner");
+      if(!b){ b=document.createElement("div"); b.id="js-error-banner"; b.style.cssText="background:#7f1d1d;color:#fecaca;padding:10px;font-size:13px;text-align:center;"; document.body.prepend(b); }
+      b.textContent = "ERROR JS: " + e.message;
     });
 
     (function(){
-      var keypad = document.getElementById("keypad");
+      const keypad = document.getElementById("keypad");
       if(!keypad) return;
+      let lastTouch = 0;
       function handleKey(btn){
         if(!btn) return;
-        var k = btn.getAttribute("data-key");
-        var a = btn.getAttribute("data-action");
-        if(k !== null){ addNum(k); showToast("Tombol " + k + " kepencet"); return; }
+        const k = btn.getAttribute("data-key");
+        const a = btn.getAttribute("data-action");
+        if(k !== null){ addNum(k); return; }
         if(a === "backspace") backspace();
         else if(a === "clear") clearInput();
         else if(a === "qty-plus") changeQty(1);
         else if(a === "qty-minus") changeQty(-1);
-        else if(a === "add"){ showToast("Tombol + TAMBAH kepencet"); addItem(); }
+        else if(a === "add") addItem();
         else if(a === "pay") openPayModal();
       }
       keypad.addEventListener("click", function(e){
-        var btn = e.target.closest("button");
+        const btn = e.target.closest("button");
         if(btn) handleKey(btn);
       });
-      var lastTouch = 0;
       keypad.addEventListener("touchend", function(e){
-        var now = Date.now();
+        const now = Date.now();
         if(now - lastTouch < 300) return;
         lastTouch = now;
-        var btn = e.target.closest("button");
+        const btn = e.target.closest("button");
         if(btn){ e.preventDefault(); handleKey(btn); }
       }, { passive: false });
     })();
